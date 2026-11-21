@@ -37,6 +37,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -46,18 +47,21 @@ import com.android.axion.compose.preferences.BasePreference
 import com.android.axion.compose.preferences.PreferenceGroup
 import com.android.axion.compose.scaffold.AxionScaffold
 import com.android.axion.sandbox.R
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ForgotPasswordScreen(
     securityQuestion: String,
-    onAnswerSubmit: (String) -> Boolean,
+    onAnswerSubmit: suspend (String) -> Boolean,
     onSuccess: () -> Unit,
     onBack: () -> Unit
 ) {
     var answer by remember { mutableStateOf("") }
+    var isSubmitting by remember { mutableStateOf(false) }
     var isError by remember { mutableStateOf(false) }
     var showConfirmDialog by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
 
     AxionScaffold(
         title = stringResource(R.string.forgot_password_title),
@@ -99,6 +103,7 @@ fun ForgotPasswordScreen(
                 label = { Text(stringResource(R.string.recovery_answer_label)) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
+                readOnly = isSubmitting,
                 isError = isError,
                 supportingText = if (isError) {
                     { Text(stringResource(R.string.forgot_password_error)) }
@@ -110,16 +115,25 @@ fun ForgotPasswordScreen(
 
             Button(
                 onClick = {
-                    if (onAnswerSubmit(answer)) {
-                        showConfirmDialog = true
-                    } else {
-                        isError = true
+                    if (!isSubmitting && answer.isNotBlank()) {
+                        isSubmitting = true
+                        scope.launch {
+                            try {
+                                if (onAnswerSubmit(answer)) {
+                                    showConfirmDialog = true
+                                } else {
+                                    isError = true
+                                }
+                            } finally {
+                                isSubmitting = false
+                            }
+                        }
                     }
                 },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(56.dp),
-                enabled = answer.isNotBlank(),
+                enabled = !isSubmitting && answer.isNotBlank(),
                 shape = MaterialTheme.shapes.extraLarge
             ) {
                 Text(

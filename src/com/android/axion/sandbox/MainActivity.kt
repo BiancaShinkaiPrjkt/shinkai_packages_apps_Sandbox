@@ -373,7 +373,6 @@ fun SandboxNavigation(
                             if (!isConfirmStep) {
                                 isConfirmStep = true
                             } else {
-                                securityManager.setPin(firstCredential as String)
                                 currentSecurityType = SecurityType.PIN
                                 currentScreen = SandboxScreen.SETUP_SECURITY_QUESTION
                             }
@@ -383,7 +382,8 @@ fun SandboxNavigation(
                                 firstCredential = pin
                                 true
                             } else {
-                                pin == (firstCredential as? String)
+                                pin == (firstCredential as? String) &&
+                                    securityManager.setPin(pin)
                             }
                         },
                         confirmPin = if (isConfirmStep) firstCredential as? String else null,
@@ -397,7 +397,6 @@ fun SandboxNavigation(
                             if (!isConfirmStep) {
                                 isConfirmStep = true
                             } else {
-                                securityManager.setPassword(firstCredential as String)
                                 currentSecurityType = SecurityType.PASSWORD
                                 currentScreen = SandboxScreen.SETUP_SECURITY_QUESTION
                             }
@@ -407,7 +406,8 @@ fun SandboxNavigation(
                                 firstCredential = password
                                 true
                             } else {
-                                password == (firstCredential as? String)
+                                password == (firstCredential as? String) &&
+                                    securityManager.setPassword(password)
                             }
                         },
                         confirmPassword = if (isConfirmStep) firstCredential as? String else null,
@@ -421,8 +421,6 @@ fun SandboxNavigation(
                             if (!isConfirmStep) {
                                 isConfirmStep = true
                             } else {
-                                @Suppress("UNCHECKED_CAST")
-                                securityManager.setPattern(firstCredential as List<Int>)
                                 currentSecurityType = SecurityType.PATTERN
                                 currentScreen = SandboxScreen.SETUP_SECURITY_QUESTION
                             }
@@ -433,7 +431,8 @@ fun SandboxNavigation(
                                 true
                             } else {
                                 @Suppress("UNCHECKED_CAST")
-                                pattern == (firstCredential as? List<Int>)
+                                pattern == (firstCredential as? List<Int>) &&
+                                    securityManager.setPattern(pattern)
                             }
                         },
                         confirmPattern = if (isConfirmStep) {
@@ -638,7 +637,6 @@ fun SandboxNavigation(
                             if (!isConfirmStep) {
                                 isConfirmStep = true
                             } else {
-                                securityManager.setPin(firstCredential as String)
                                 currentSecurityType = SecurityType.PIN
                                 currentScreen = SandboxScreen.SETTINGS
                             }
@@ -648,7 +646,8 @@ fun SandboxNavigation(
                                 firstCredential = pin
                                 true
                             } else {
-                                pin == (firstCredential as? String)
+                                pin == (firstCredential as? String) &&
+                                    securityManager.setPin(pin)
                             }
                         },
                         confirmPin = if (isConfirmStep) firstCredential as? String else null,
@@ -662,7 +661,6 @@ fun SandboxNavigation(
                             if (!isConfirmStep) {
                                 isConfirmStep = true
                             } else {
-                                securityManager.setPassword(firstCredential as String)
                                 currentSecurityType = SecurityType.PASSWORD
                                 currentScreen = SandboxScreen.SETTINGS
                             }
@@ -672,7 +670,8 @@ fun SandboxNavigation(
                                 firstCredential = password
                                 true
                             } else {
-                                password == (firstCredential as? String)
+                                password == (firstCredential as? String) &&
+                                    securityManager.setPassword(password)
                             }
                         },
                         confirmPassword = if (isConfirmStep) firstCredential as? String else null,
@@ -686,8 +685,6 @@ fun SandboxNavigation(
                             if (!isConfirmStep) {
                                 isConfirmStep = true
                             } else {
-                                @Suppress("UNCHECKED_CAST")
-                                securityManager.setPattern(firstCredential as List<Int>)
                                 currentSecurityType = SecurityType.PATTERN
                                 currentScreen = SandboxScreen.SETTINGS
                             }
@@ -698,7 +695,8 @@ fun SandboxNavigation(
                                 true
                             } else {
                                 @Suppress("UNCHECKED_CAST")
-                                pattern == (firstCredential as? List<Int>)
+                                pattern == (firstCredential as? List<Int>) &&
+                                    securityManager.setPattern(pattern)
                             }
                         },
                         confirmPattern = if (isConfirmStep) {
